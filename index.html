@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Kuis remedial Bahasa Inggris kelas XI tentang Chanee Kalaweit."><title>Kuis Remedial Bahasa Inggris – Kelas XI</title><style>
+    :root {
+      --ink: #182334;
+      --muted: #617084;
+      --line: #dce3ec;
+      --paper: #ffffff;
+      --canvas: #f3f6fa;
+      --navy: #173b67;
+      --navy-2: #24548b;
+      --blue-soft: #eaf2fb;
+      --green: #16734b;
+      --green-soft: #eaf7f0;
+      --red: #a33a3a;
+      --red-soft: #fff0ef;
+      --gold: #926515;
+      --gold-soft: #fff7e6;
+      --shadow: 0 12px 34px rgba(25, 47, 75, .08);
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.58;
+    }
+    .hero {
+      background: linear-gradient(120deg, #112f53 0%, #1b4778 65%, #28618f 100%);
+      color: white;
+      padding: 42px 20px 54px;
+    }
+    .hero-inner, main { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #d9e8f8; font-size: .78rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: #9bc5ef; }
+    h1 { margin: 12px 0 8px; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
+    .hero p { margin: 0; max-width: 670px; color: #e1ebf6; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .hero-meta span {
+      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.09);
+      border-radius: 999px; padding: 6px 12px; font-size: .82rem; color: #f1f6fc;
+    }
+    main { padding: 26px 0 60px; }
+    .panel {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden;
+    }
+    .panel-inner { padding: 22px 24px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: 1.22rem; letter-spacing: -.015em; }
+    h3 { margin: 0; font-size: 1.02rem; }
+    .subtle { color: var(--muted); font-size: .92rem; }
+    .student-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label.field-label { display: block; font-size: .83rem; font-weight: 750; margin-bottom: 6px; color: #39495e; }
+    input[type="text"] {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px;
+      font: inherit; color: var(--ink); background: #fff; outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(36,84,139,.12); }
+    .reading-toggle {
+      border: 0; background: transparent; color: var(--navy-2); padding: 0;
+      font: inherit; font-weight: 750; cursor: pointer;
+    }
+    .reading-toggle:hover { text-decoration: underline; }
+    .reading-title { font-weight: 800; font-size: 1.1rem; color: #1c3553; margin: 2px 0 13px; }
+    .reading-content p { margin: 0 0 12px; color: #34445a; }
+    .reading-content p:last-child { margin-bottom: 0; }
+    .instructions {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 17px;
+    }
+    .instruction-chip { background: #f6f8fb; border: 1px solid #e4eaf1; border-radius: 11px; padding: 10px 12px; }
+    .instruction-chip strong { display: block; font-size: .83rem; color: #203d60; }
+    .instruction-chip span { font-size: .79rem; color: var(--muted); }
+    .progress-wrap { position: sticky; top: 0; z-index: 5; padding: 10px 0; background: rgba(243,246,250,.94); backdrop-filter: blur(8px); }
+    .progress-card { display: flex; align-items: center; gap: 13px; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 11px 14px; box-shadow: 0 4px 15px rgba(25,47,75,.05); }
+    .progress-copy { min-width: 108px; font-size: .82rem; font-weight: 750; color: #34445a; }
+    .progress-track { height: 8px; background: #e8edf3; border-radius: 999px; flex: 1; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: #2b689e; border-radius: inherit; transition: width .2s ease; }
+    .progress-number { font-variant-numeric: tabular-nums; color: var(--navy); font-size: .82rem; font-weight: 850; }
+    .section-card { margin-top: 18px; }
+    .section-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--line); background: #fbfcfe; }
+    .section-kicker { font-size: .73rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 850; color: #52708f; }
+    .section-head h2 { margin: 3px 0 4px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .question { padding: 21px 22px; border-bottom: 1px solid #edf0f4; }
+    .question:last-child { border-bottom: 0; }
+    .q-top { display: flex; align-items: flex-start; gap: 12px; }
+    .q-number { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--navy); font-weight: 850; font-size: .9rem; }
+    .q-body { min-width: 0; flex: 1; }
+    .q-title { font-weight: 760; color: #1e2c3e; margin: 2px 0 10px; }
+    .q-hint { color: var(--muted); font-size: .8rem; margin: -5px 0 10px; }
+    .statement-list { margin: 8px 0 13px; padding-left: 22px; color: #35465c; }
+    .statement-list li { padding-left: 4px; margin: 5px 0; }
+    .assertion-box { background: #f6f8fb; border: 1px solid #e7edf3; border-radius: 10px; padding: 11px 13px; margin: 8px 0 12px; color: #35465c; }
+    .assertion-box p { margin: 4px 0; }
+    .choices { display: grid; gap: 8px; }
+    .choice {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border: 1px solid #dfe6ee; border-radius: 10px; cursor: pointer;
+      color: #35445a; background: white; transition: border-color .15s, background .15s;
+    }
+    .choice:hover { border-color: #91abc7; background: #f9fbfe; }
+    .choice input { margin: 4px 0 0; accent-color: var(--navy-2); flex: 0 0 auto; }
+    .choice .letter { font-weight: 850; color: var(--navy); min-width: 18px; }
+    .choice .choice-text { flex: 1; font-size: .93rem; }
+    .choice.selected { border-color: #6d91b8; background: #f0f6fc; }
+    .question.answered .q-number { background: #e7f4ed; color: var(--green); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button {
+      border: 0; border-radius: 10px; padding: 12px 17px; font: inherit; font-weight: 800;
+      cursor: pointer; transition: transform .12s, background .12s, box-shadow .12s;
+    }
+    button:active { transform: translateY(1px); }
+    .primary { background: var(--navy); color: white; box-shadow: 0 5px 13px rgba(23,59,103,.18); }
+    .primary:hover { background: #0f2e52; }
+    .secondary { background: #e9eef4; color: #2e4056; }
+    .secondary:hover { background: #dce5ee; }
+    button:focus-visible { outline: 3px solid #8bb6e2; outline-offset: 2px; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .action-note { color: var(--muted); font-size: .82rem; margin: 0 0 0 auto; }
+    .result { display: none; }
+    .result.show { display: block; }
+    .result h2 { font-size: 1.35rem; }
+    .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+    .score-box { padding: 18px; border: 1px solid #dfe6ee; border-radius: 12px; background: #f8fafc; }
+    .score-label { display: block; color: var(--muted); font-size: .86rem; margin-bottom: 6px; }
+    .score-value { display: block; color: var(--navy); font-size: clamp(1.7rem, 5vw, 2.35rem); font-weight: 900; line-height: 1.15; }
+    @media (max-width: 480px) { .score-grid { grid-template-columns: 1fr; } }
+    .footer-note { text-align: center; color: #7b8796; font-size: .8rem; padding: 18px 0 0; }
+    .hidden { display: none !important; }
+    @media (max-width: 650px) {
+      .hero { padding: 32px 16px 42px; }
+      .hero-inner, main { width: min(100% - 22px, 980px); }
+      .panel-inner { padding: 18px 16px; }
+      .student-grid, .instructions { grid-template-columns: 1fr; }
+      .section-head { padding: 16px; }
+      .question { padding: 18px 14px; }
+      .progress-copy { min-width: 90px; }
+      .action-note { width: 100%; margin: 0; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { padding: 18px; background: #173b67 !important; print-color-adjust: exact; }
+      .progress-wrap, .actions, .reading-toggle, .footer-note { display: none !important; }
+      .panel { box-shadow: none; break-inside: avoid; }
+    }
+  </style></head><body><header class="hero"><div class="hero-inner"><div class="eyebrow">Evaluasi Pembelajaran · Bahasa Inggris</div><h1>Remedial Nilai Harian</h1><p>Read the descriptive text carefully, analyze the information, and answer all 10 questions.</p><div class="hero-meta"><span>Kelas XI</span><span>10 soal</span><span>Skor maksimal 20</span><span>Estimasi 30–40 menit</span></div></div></header>
+<main>
+<section class="panel"><div class="panel-inner"><h2 id="student-title">Identitas Siswa</h2><p class="subtle">Isi identitas dengan benar sebelum mengerjakan soal.</p><div class="student-grid"><div><label class="field-label" for="studentName">Nama lengkap</label><input id="studentName" type="text" placeholder="Masukkan nama lengkap" maxlength="100" required></div><div><label class="field-label" for="studentClass">Kelas</label><input id="studentClass" type="text" placeholder="Contoh: XI ATP" maxlength="40" required></div></div></div></section>
+<section class="panel"><div class="panel-inner"><div class="panel-heading"><h2 id="reading-heading">Reading Passage</h2><button class="reading-toggle" id="readingToggle" type="button" aria-expanded="true" aria-controls="readingContent">Sembunyikan bacaan −</button></div><div id="readingContent" class="reading-content"><div class="reading-title">Chanee Kalaweit: The French Guardian of Indonesian Gibbons</div>
+<p>Aurélien Francis Brulé, widely known as Chanee Kalaweit, is a dedicated French-born conservationist who has spent over two decades protecting Indonesia’s endangered wildlife. Born in France in 1979, he developed a deep fascination with primates at a very young age. At just eighteen years old, he left his comfortable European life and moved to Kalimantan to establish the Kalaweit Foundation, an organization focused on rescuing and rehabilitating gibbons (owa) and sun bears.</p>
+<p>In appearance and demeanor, Chanee is an energetic, sun-tanned, middle-aged man with long, messy dark brown hair often tied back beneath a worn-out canvas jungle hat. He is rarely seen in formal attire; instead, he prefers wearing practical, sweat-stained olive-green field shirts and durable, heavy-duty hiking boots suited for trekking through dense rainforests. His sharp, expressive eyes reflect both fierce determination and genuine compassion whenever he interacts with rescued primates.</p>
+<p>Beyond his physical presence in the jungle, Chanee is a vocal, influential environmental advocate. Operating from his remote wooden conservation camp in Central Kalimantan, he utilizes a local radio station—Kalaweit FM—along with modern social media platforms to educate younger generations about deforestation. Despite facing intimidating threats from illegal loggers and palm oil expansionists, this fearless, soft-spoken conservationist remains unwavering in his mission to safeguard Borneo’s fragile tropical ecosystem.</p></div>
+<div class="instructions"><div class="instruction-chip"><strong>Part I · Questions 1–4</strong><span>Choose TWO correct answers for each question.</span></div><div class="instruction-chip"><strong>Part II · Questions 5–7</strong><span>Choose the correct True / False sequence.</span></div><div class="instruction-chip"><strong>Part III · Questions 8–10</strong><span>Analyze Order of Adjectives (DOSASCOMP).</span></div></div></div></section>
+<div class="progress-wrap"><div class="progress-card" role="status" aria-live="polite"><div class="progress-copy">Progres pengerjaan</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-number" id="progressNumber">0 / 10</div></div></div>
+<form id="quizForm" novalidate>
+<section class="panel section-card"><div class="section-head"><div class="section-kicker">Part I · Reading Comprehension &amp; Inference</div><h2>Pilih Dua Jawaban yang Benar</h2><p>Questions 1–4 · Pilih tepat dua jawaban pada setiap soal.</p></div><div class="question" data-question="1" data-type="multi"><div class="q-top"><div class="q-number">01</div><div class="q-body"><div class="q-title">Which statements accurately describe Chanee Kalaweit’s background and dedication to conservation?</div><div class="q-hint">Select TWO answers.</div><div class="choices"><label class="choice"><input type="checkbox" name="q1" value="A"><span class="letter">A.</span><span class="choice-text">He began his conservation work in Indonesia when he was still a teenager.</span></label><label class="choice"><input type="checkbox" name="q1" value="B"><span class="letter">B.</span><span class="choice-text">He was born in Central Kalimantan before moving to France to study primates.</span></label><label class="choice"><input type="checkbox" name="q1" value="C"><span class="letter">C.</span><span class="choice-text">He established the Kalaweit Foundation to rescue gibbons and sun bears.</span></label><label class="choice"><input type="checkbox" name="q1" value="D"><span class="letter">D.</span><span class="choice-text">He abandoned his conservation camp due to threats from illegal loggers.</span></label><label class="choice"><input type="checkbox" name="q1" value="E"><span class="letter">E.</span><span class="choice-text">He worked in Indonesia for less than ten years before returning to Europe.</span></label></div></div></div></div><div class="question" data-question="2" data-type="multi"><div class="q-top"><div class="q-number">02</div><div class="q-body"><div class="q-title">Based on the second paragraph, what can be inferred about Chanee’s personality from his appearance and clothing?</div><div class="q-hint">Select TWO answers.</div><div class="choices"><label class="choice"><input type="checkbox" name="q2" value="A"><span class="letter">A.</span><span class="choice-text">He prioritizes luxury and formal fashion even while working in the forest.</span></label><label class="choice"><input type="checkbox" name="q2" value="B"><span class="letter">B.</span><span class="choice-text">He is a practical, hands-on fieldworker who adapts to harsh jungle conditions.</span></label><label class="choice"><input type="checkbox" name="q2" value="C"><span class="letter">C.</span><span class="choice-text">His physical appearance suggests he rarely spends time outdoors in the sun.</span></label><label class="choice"><input type="checkbox" name="q2" value="D"><span class="letter">D.</span><span class="choice-text">He possesses strong empathy and commitment toward the animals he rescues.</span></label><label class="choice"><input type="checkbox" name="q2" value="E"><span class="letter">E.</span><span class="choice-text">He dislikes wearing protective gear when trekking through the rainforest.</span></label></div></div></div></div><div class="question" data-question="3" data-type="multi"><div class="q-top"><div class="q-number">03</div><div class="q-body"><div class="q-title">How does Chanee Kalaweit raise environmental awareness among the public?</div><div class="q-hint">Select TWO answers.</div><div class="choices"><label class="choice"><input type="checkbox" name="q3" value="A"><span class="letter">A.</span><span class="choice-text">By hosting international formal conferences in major European capitals.</span></label><label class="choice"><input type="checkbox" name="q3" value="B"><span class="letter">B.</span><span class="choice-text">By broadcasting educational messages through a local radio station.</span></label><label class="choice"><input type="checkbox" name="q3" value="C"><span class="letter">C.</span><span class="choice-text">By leveraging contemporary social media platforms to reach youth.</span></label><label class="choice"><input type="checkbox" name="q3" value="D"><span class="letter">D.</span><span class="choice-text">By publishing academic textbooks exclusively for university professors.</span></label><label class="choice"><input type="checkbox" name="q3" value="E"><span class="letter">E.</span><span class="choice-text">By banning local communities from entering Kalimantan’s forests.</span></label></div></div></div></div><div class="question" data-question="4" data-type="multi"><div class="q-top"><div class="q-number">04</div><div class="q-body"><div class="q-title">Which challenges and qualities define Chanee’s role as an environmental advocate in the third paragraph?</div><div class="q-hint">Select TWO answers.</div><div class="choices"><label class="choice"><input type="checkbox" name="q4" value="A"><span class="letter">A.</span><span class="choice-text">He faces intimidation from parties involved in illegal logging and plantation expansion.</span></label><label class="choice"><input type="checkbox" name="q4" value="B"><span class="letter">B.</span><span class="choice-text">He communicates aggressively and shouts at local villagers during campaigns.</span></label><label class="choice"><input type="checkbox" name="q4" value="C"><span class="letter">C.</span><span class="choice-text">He combines a gentle speaking manner with courageous resistance against forest destruction.</span></label><label class="choice"><input type="checkbox" name="q4" value="D"><span class="letter">D.</span><span class="choice-text">He relies solely on traditional letters to communicate from his remote camp.</span></label><label class="choice"><input type="checkbox" name="q4" value="E"><span class="letter">E.</span><span class="choice-text">He remains committed to protecting Borneo’s delicate tropical ecosystem despite risks.</span></label></div></div></div></div></section>
+<section class="panel section-card"><div class="section-head"><div class="section-kicker">Part II · True / False Analytical Evaluation</div><h2>Evaluasi Pernyataan Benar atau Salah</h2><p>Questions 5–7 · Pilih urutan True / False yang tepat.</p></div><div class="question" data-question="5" data-type="single"><div class="q-top"><div class="q-number">05</div><div class="q-body"><div class="q-title">Analyze the following three statements regarding Chanee’s life and physical traits:</div><ol class="statement-list"><li>Chanee Kalaweit is originally from France and moved to Kalimantan at the age of 18.</li><li>The text describes Chanee as having neat, short blonde hair covered by a formal cap.</li><li>Chanee’s choice of clothing reflects his daily routines in dense tropical forests.</li></ol><div class="q-hint">Choose the sequence that correctly classifies Statements 1, 2, and 3.</div><div class="q-hint">Choose ONE answer.</div><div class="choices"><label class="choice"><input type="radio" name="q5" value="A"><span class="letter">A.</span><span class="choice-text">True – True – False</span></label><label class="choice"><input type="radio" name="q5" value="B"><span class="letter">B.</span><span class="choice-text">True – False – True</span></label><label class="choice"><input type="radio" name="q5" value="C"><span class="letter">C.</span><span class="choice-text">False – True – True</span></label><label class="choice"><input type="radio" name="q5" value="D"><span class="letter">D.</span><span class="choice-text">True – False – False</span></label><label class="choice"><input type="radio" name="q5" value="E"><span class="letter">E.</span><span class="choice-text">False – False – True</span></label></div></div></div></div><div class="question" data-question="6" data-type="single"><div class="q-top"><div class="q-number">06</div><div class="q-body"><div class="q-title">Analyze the following three statements regarding Chanee’s conservation strategies and character:</div><ol class="statement-list"><li>Kalaweit FM is used by Chanee to spread awareness about the dangers of deforestation.</li><li>The author portrays Chanee as someone who easily gives up when threatened by illegal loggers.</li><li>Chanee’s camp is located in a modern urban skyscraper in Central Kalimantan.</li></ol><div class="q-hint">Choose the sequence that correctly classifies Statements 1, 2, and 3.</div><div class="q-hint">Choose ONE answer.</div><div class="choices"><label class="choice"><input type="radio" name="q6" value="A"><span class="letter">A.</span><span class="choice-text">False – True – False</span></label><label class="choice"><input type="radio" name="q6" value="B"><span class="letter">B.</span><span class="choice-text">True – True – False</span></label><label class="choice"><input type="radio" name="q6" value="C"><span class="letter">C.</span><span class="choice-text">False – False – True</span></label><label class="choice"><input type="radio" name="q6" value="D"><span class="letter">D.</span><span class="choice-text">True – False – False</span></label><label class="choice"><input type="radio" name="q6" value="E"><span class="letter">E.</span><span class="choice-text">False – True – True</span></label></div></div></div></div><div class="question" data-question="7" data-type="single"><div class="q-top"><div class="q-number">07</div><div class="q-body"><div class="q-title">Analyze the following three statements regarding the author’s descriptive techniques:</div><ol class="statement-list"><li>The author uses sensory adjectives (such as “sun-tanned” and “sweat-stained”) to create a vivid image of Chanee.</li><li>The contrast between “fearless” and “soft-spoken” highlights his calm yet brave character.</li><li>The primary purpose of the text is to persuade readers to donate money to French zoos.</li></ol><div class="q-hint">Choose the sequence that correctly classifies Statements 1, 2, and 3.</div><div class="q-hint">Choose ONE answer.</div><div class="choices"><label class="choice"><input type="radio" name="q7" value="A"><span class="letter">A.</span><span class="choice-text">True – True – False</span></label><label class="choice"><input type="radio" name="q7" value="B"><span class="letter">B.</span><span class="choice-text">True – False – True</span></label><label class="choice"><input type="radio" name="q7" value="C"><span class="letter">C.</span><span class="choice-text">False – True – True</span></label><label class="choice"><input type="radio" name="q7" value="D"><span class="letter">D.</span><span class="choice-text">True – True – True</span></label><label class="choice"><input type="radio" name="q7" value="E"><span class="letter">E.</span><span class="choice-text">False – False – True</span></label></div></div></div></div></section>
+<section class="panel section-card"><div class="section-head"><div class="section-kicker">Part III · Grammar Analysis – Order of Adjectives</div><h2>Analisis Urutan Kata Sifat (DOSASCOMP)</h2><p>Questions 8–10 · Pilih satu jawaban terbaik.</p></div><div class="question" data-question="8" data-type="single"><div class="q-top"><div class="q-number">08</div><div class="q-body"><div class="q-title">Look at the noun phrase in Paragraph 2: “...a worn-out canvas jungle hat.” Why is this adjective order grammatically correct according to standard English rules?</div><div class="q-hint">Choose ONE answer.</div><div class="choices"><label class="choice"><input type="radio" name="q8" value="A"><span class="letter">A.</span><span class="choice-text">Material (canvas) comes before Condition/Age (worn-out), followed by Purpose (jungle).</span></label><label class="choice"><input type="radio" name="q8" value="B"><span class="letter">B.</span><span class="choice-text">Age/Condition (worn-out) comes first, followed by Material (canvas), and then Purpose/Qualifier (jungle).</span></label><label class="choice"><input type="radio" name="q8" value="C"><span class="letter">C.</span><span class="choice-text">Purpose (jungle) always precedes Opinion and Material in descriptive noun phrases.</span></label><label class="choice"><input type="radio" name="q8" value="D"><span class="letter">D.</span><span class="choice-text">Origin (canvas) must be placed directly after the determiner (a).</span></label><label class="choice"><input type="radio" name="q8" value="E"><span class="letter">E.</span><span class="choice-text">Size (worn-out) is followed by Color (canvas) and Shape (jungle).</span></label></div></div></div></div><div class="question" data-question="9" data-type="single"><div class="q-top"><div class="q-number">09</div><div class="q-body"><div class="q-title">In Paragraph 2, Chanee is described as “an energetic, sun-tanned, middle-aged man.” If you want to expand the description of his hair using the adjectives (dark brown / messy / long), which sentence applies the correct Order of Adjectives?</div><div class="q-hint">Choose ONE answer.</div><div class="choices"><label class="choice"><input type="radio" name="q9" value="A"><span class="letter">A.</span><span class="choice-text">He has dark brown, long, messy hair tied under his hat.</span></label><label class="choice"><input type="radio" name="q9" value="B"><span class="letter">B.</span><span class="choice-text">He has messy, dark brown, long hair tied under his hat.</span></label><label class="choice"><input type="radio" name="q9" value="C"><span class="letter">C.</span><span class="choice-text">He has long, messy, dark brown hair tied under his hat.</span></label><label class="choice"><input type="radio" name="q9" value="D"><span class="letter">D.</span><span class="choice-text">He has messy, long, dark brown hair tied under his hat.</span></label><label class="choice"><input type="radio" name="q9" value="E"><span class="letter">E.</span><span class="choice-text">He has dark brown, messy, long hair tied under his hat.</span></label></div></div></div></div><div class="question" data-question="10" data-type="single"><div class="q-top"><div class="q-number">10</div><div class="q-body"><div class="q-title">In Paragraph 3, the author mentions “his remote wooden conservation camp.” Which of the following expanded descriptions of his camp equipment follows the most accurate Order of Adjectives?</div><div class="q-hint">Choose ONE answer.</div><div class="choices"><label class="choice"><input type="radio" name="q10" value="A"><span class="letter">A.</span><span class="choice-text">He broadcasts from a small, old, square, Indonesian wooden radio studio.</span></label><label class="choice"><input type="radio" name="q10" value="B"><span class="letter">B.</span><span class="choice-text">He broadcasts from an Indonesian, small, square, old wooden radio studio.</span></label><label class="choice"><input type="radio" name="q10" value="C"><span class="letter">C.</span><span class="choice-text">He broadcasts from a wooden, small, old, Indonesian square radio studio.</span></label><label class="choice"><input type="radio" name="q10" value="D"><span class="letter">D.</span><span class="choice-text">He broadcasts from a square, small, wooden, old Indonesian radio studio.</span></label><label class="choice"><input type="radio" name="q10" value="E"><span class="letter">E.</span><span class="choice-text">He broadcasts from an old, wooden, Indonesian, small square radio studio.</span></label></div></div></div></div></section>
+<section class="panel" style="margin-top:20px"><div class="panel-inner"><div class="actions"><button class="primary" id="submitButton" type="submit">Kirim Jawaban</button><p class="action-note">Pastikan identitas dan seluruh jawaban sudah benar sebelum mengirim.</p></div></div></section></form>
+<section class="panel result" id="resultPanel" aria-live="polite" aria-labelledby="resultTitle"><div class="panel-inner"><div class="section-kicker">Hasil pengerjaan</div><h2 id="resultTitle">Jawaban berhasil dikirim</h2><div class="score-grid" aria-label="Hasil penilaian"><div class="score-box"><span class="score-label">Skor total</span><strong class="score-value" id="scoreTotal">— / 20</strong></div><div class="score-box"><span class="score-label">Nilai akhir</span><strong class="score-value" id="gradeTotal">— / 100</strong></div></div><p class="subtle" id="resultMessage">Hasil akan ditampilkan setelah jawaban berhasil direkap.</p></div></section><div class="footer-note">Kuis remedial Kelas XI · Materi: Chanee Kalaweit · Hasil dikirim ke rekap guru</div></main><script>
+    (() => {
+      // URL Web App Google Apps Script milik sekolah.
+      const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbydbSdF55B-Ss4p6gaMSDG1hmSZk3gFbIzr7ORQhhtBNCVFZJm4Bl-YIkqLsCH7sX0/exec';
+
+      const form = document.getElementById('quizForm');
+      const questions = [...document.querySelectorAll('.question')];
+      const progressFill = document.getElementById('progressFill');
+      const progressNumber = document.getElementById('progressNumber');
+      const submitButton = document.getElementById('submitButton');
+      const resultPanel = document.getElementById('resultPanel');
+      const resultMessage = document.getElementById('resultMessage');
+      const scoreTotal = document.getElementById('scoreTotal');
+      const gradeTotal = document.getElementById('gradeTotal');
+      const readingContent = document.getElementById('readingContent');
+      const readingToggle = document.getElementById('readingToggle');
+      let submitted = false;
+      let pendingRequestId = null;
+      let pendingPayload = null;
+      let pendingTimer = null;
+
+      // Iframe tersembunyi menerima respons Apps Script tanpa membuka kunci/CORS ke siswa.
+      const responseFrame = document.createElement('iframe');
+      responseFrame.name = 'quizWebhookResponseFrame';
+      responseFrame.title = 'Konfirmasi pengiriman kuis';
+      responseFrame.style.display = 'none';
+      document.body.appendChild(responseFrame);
+
+      function selectedValues(question) {
+        return [...question.querySelectorAll('input:checked')].map(input => input.value).sort();
+      }
+
+      function updateProgress() {
+        const count = questions.filter(q => selectedValues(q).length > 0).length;
+        progressFill.style.width = `${count / questions.length * 100}%`;
+        progressNumber.textContent = `${count} / ${questions.length}`;
+        questions.forEach(q => q.classList.toggle('answered', selectedValues(q).length > 0));
+      }
+
+      function updateChoiceStyles() {
+        document.querySelectorAll('.choice').forEach(label => {
+          const input = label.querySelector('input');
+          label.classList.toggle('selected', input.checked);
+        });
+      }
+
+      document.addEventListener('change', event => {
+        if (event.target.matches('.choice input') && !submitted && !pendingPayload) {
+          updateProgress();
+          updateChoiceStyles();
+        }
+      });
+
+      // Bagian I meminta tepat dua pilihan pada setiap soal.
+      questions.filter(q => q.dataset.type === 'multi').forEach(question => {
+        question.querySelectorAll('input[type="checkbox"]').forEach(input => {
+          input.addEventListener('change', () => {
+            if (pendingPayload || submitted) return;
+            const checked = question.querySelectorAll('input:checked');
+            if (checked.length > 2) {
+              input.checked = false;
+              alert('Untuk soal bagian ini, pilih tepat DUA jawaban.');
+            }
+            updateProgress();
+            updateChoiceStyles();
+          });
+        });
+      });
+
+      function collectAnswers() {
+        const answers = {};
+        questions.forEach(question => {
+          answers[question.dataset.question] = selectedValues(question);
+        });
+        return answers;
+      }
+
+      function validateForm() {
+        const name = document.getElementById('studentName').value.trim();
+        const klass = document.getElementById('studentClass').value.trim();
+        if (!name || !klass) {
+          alert('Nama lengkap dan kelas wajib diisi.');
+          (name ? document.getElementById('studentClass') : document.getElementById('studentName')).focus();
+          return false;
+        }
+        for (const question of questions) {
+          const chosen = selectedValues(question);
+          const expected = question.dataset.type === 'multi' ? 2 : 1;
+          if (chosen.length !== expected) {
+            alert(`Soal nomor ${question.dataset.question} belum lengkap. ${expected === 2 ? 'Pilih tepat dua jawaban.' : 'Pilih satu jawaban.'}`);
+            question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function setInputsDisabled(disabled) {
+        form.querySelectorAll('input').forEach(input => input.disabled = disabled);
+      }
+
+      function createRequestId() {
+        return `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+      }
+
+      function sendPayloadThroughForm(payload) {
+        const postForm = document.createElement('form');
+        postForm.method = 'POST';
+        postForm.enctype = 'application/x-www-form-urlencoded';
+        postForm.acceptCharset = 'UTF-8';
+        postForm.action = WEBHOOK_URL;
+        postForm.target = responseFrame.name;
+        postForm.style.display = 'none';
+
+        const payloadField = document.createElement('input');
+        payloadField.type = 'hidden';
+        payloadField.name = 'payload';
+        payloadField.value = JSON.stringify(payload);
+        postForm.appendChild(payloadField);
+        document.body.appendChild(postForm);
+        postForm.submit();
+        window.setTimeout(() => postForm.remove(), 2000);
+      }
+
+      window.addEventListener('message', event => {
+        const data = event.data;
+        if (!data || data.type !== 'quiz-result' || data.requestId !== pendingRequestId) return;
+        if (pendingTimer) window.clearTimeout(pendingTimer);
+        pendingTimer = null;
+
+        if (!data.ok) {
+          pendingRequestId = null;
+          pendingPayload = null;
+          setInputsDisabled(false);
+          submitButton.disabled = false;
+          submitButton.textContent = 'Kirim Jawaban';
+          resultMessage.textContent = data.message || 'Jawaban belum dapat diproses. Silakan periksa data dan coba kembali.';
+          resultPanel.classList.add('show');
+          resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        submitted = true;
+        pendingRequestId = null;
+        pendingPayload = null;
+        setInputsDisabled(true);
+        submitButton.disabled = true;
+        submitButton.textContent = 'Jawaban terkirim';
+        scoreTotal.textContent = `${data.score} / 20`;
+        gradeTotal.textContent = `${data.grade} / 100`;
+        resultMessage.textContent = 'Jawaban berhasil direkap di Google Sheets dan hasil skor telah diterima. Kunci jawaban serta pembahasan tidak ditampilkan.';
+        resultPanel.classList.add('show');
+        resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      async function submitQuiz(event) {
+        event.preventDefault();
+        if (submitted) return;
+
+        if (!WEBHOOK_URL.startsWith('https://script.google.com/macros/s/') || WEBHOOK_URL.includes('PASTE_')) {
+          alert('Webhook belum diatur.');
+          return;
+        }
+
+        // Setelah timeout, kirim ulang ID dan payload yang sama agar Apps Script
+        // dapat mencegah baris ganda bila kiriman pertama sebenarnya sudah tercatat.
+        if (!pendingPayload) {
+          if (!validateForm()) return;
+          pendingRequestId = createRequestId();
+          pendingPayload = {
+            requestId: pendingRequestId,
+            quizTitle: 'Remedial Kelas XI - Chanee Kalaweit',
+            studentName: document.getElementById('studentName').value.trim(),
+            studentClass: document.getElementById('studentClass').value.trim(),
+            submittedAt: new Date().toISOString(),
+            answers: collectAnswers()
+          };
+          setInputsDisabled(true);
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Mengirim jawaban…';
+        resultMessage.textContent = 'Jawaban sedang dikirim dan dinilai. Skor akan ditampilkan setelah server mengonfirmasi pencatatan.';
+        resultPanel.classList.add('show');
+
+        try {
+          sendPayloadThroughForm(pendingPayload);
+          if (pendingTimer) window.clearTimeout(pendingTimer);
+          pendingTimer = window.setTimeout(() => {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Kirim ulang konfirmasi';
+            resultMessage.textContent = 'Konfirmasi belum diterima. Periksa koneksi, lalu tekan “Kirim ulang konfirmasi”. Pengiriman ulang menggunakan ID yang sama untuk mencegah rekap ganda.';
+          }, 45000);
+          resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (error) {
+          console.error('Pengiriman kuis gagal:', error);
+          submitButton.disabled = false;
+          submitButton.textContent = 'Kirim ulang konfirmasi';
+          resultMessage.textContent = 'Pengiriman belum terkonfirmasi. Periksa koneksi, lalu kirim ulang konfirmasi.';
+        }
+      }
+
+      form.addEventListener('submit', submitQuiz);
+      readingToggle.addEventListener('click', () => {
+        const expanded = readingToggle.getAttribute('aria-expanded') === 'true';
+        readingToggle.setAttribute('aria-expanded', String(!expanded));
+        readingContent.classList.toggle('hidden', expanded);
+        readingToggle.textContent = expanded ? 'Tampilkan bacaan +' : 'Sembunyikan bacaan −';
+      });
+
+      updateProgress();
+      updateChoiceStyles();
+    })();
+  </script></body></html>
